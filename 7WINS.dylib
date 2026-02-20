@@ -1,0 +1,23 @@
+// No seu arquivo Tweak.x no GitHub
+#import <UIKit/UIKit.h>
+
+static NSString *menuTitle = @"7WINS.FF";
+
+// Função para o Admin logar uma só vez
+%hook UnityFramework
+-(void)viewDidLoad {
+    %orig;
+    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"7wins_perma_active"]) {
+        // Se já logou com a key PERMA, abre o menu direto
+        [self show7WinsMenu];
+    }
+}
+%end
+
+// Lógica de validação da Key
+void checkKey(NSString *inputKey) {
+    if ([inputKey isEqualToString:@"PERMA"]) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"7wins_perma_active"];
+        // Acesso liberado permanentemente
+    }
+}
